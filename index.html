@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>Springplot · Spring easing editor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%23ff4b21' stroke-width='5' d='M2 25 10 7v18l12-18v18l8-18'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="spring.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg viewBox="-1 -4 96 70" aria-hidden="true"><path d="M5 56 24 6Q30 -1 30 9L25 52Q25 64 32 55L53 6Q59 -1 59 9L54 52Q54 64 61 55L83 5" fill="none" stroke="currentColor" stroke-width="9"/></svg>
+      Springplot
+    </h1>
+    <div class="export">
+      <div role="group" aria-label="Export language">
+        <button id="css" aria-pressed="true">CSS</button>
+        <button id="js" aria-pressed="false">JS</button>
+      </div>
+      <button id="copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>
+        <span>Copy CSS</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="study" aria-label="Spring animation">
+      <div class="summary">
+        <h2>Response</h2>
+        <div class="metric">Duration <b id="duration"></b></div>
+        <div class="metric">Overshoot <b id="overshoot"></b></div>
+      </div>
+      <div class="compare">
+        <button id="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-2 2v5l4 4H5l4-4V5ZM12 14v7"/></svg><span>Pin reference</span></button>
+        <span id="hint">Drag the first peak to reshape the curve</span>
+        <div id="pair" hidden>
+          <span id="reference"></span>
+          <button id="swap">⇄ Swap</button>
+        </div>
+      </div>
+      <div class="plot">
+        <svg id="chart" role="img" aria-label="Spring position over time"></svg>
+        <input type="range" min="0" max="1000" value="0" step="1" id="scrub" aria-label="Scrub spring animation">
+        <button id="peak" title="Drag to reshape the first peak. Arrow keys move the peak. Enter to replay." aria-label="Move the peak using the arrow keys. Enter to replay."></button>
+      </div>
+      <div class="player">
+        <button id="play" aria-label="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="symbol" d="M6 3l15 9-15 9z"/></svg>
+        </button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="1">1×</option>
+          <option value=".5">0.5×</option>
+          <option value=".25">0.25×</option>
+        </select>
+        <div class="track" aria-hidden="true">
+          <div class="line"></div>
+          <div id="ghost" hidden></div>
+          <div id="target"></div>
+          <svg id="disc" viewBox="-50 -50 100 100"><path/><circle r="12"/></svg>
+        </div>
+      </div>
+    </section>
+    <aside aria-label="Tune the spring">
+      <h2>Presets</h2>
+      <div id="presets"></div>
+      <div class="row">
+        <h2>Physics</h2>
+        <button id="reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v7h7M3.3 10a9 9 0 1 1 1.4 7"/></svg>
+          Reset
+        </button>
+      </div>
+      <div id="sliders"></div>
+      <div id="regime"></div>
+    </aside>
+  </main>
+  <div id="notice" role="status"></div>
+  <dialog>
+    <form method="dialog">
+      <p>Clipboard unavailable. Select and copy the code below.</p>
+      <textarea readonly aria-label="Generated code"></textarea>
+      <button>Close</button>
+    </form>
+  </dialog>
+</body>
+</html>
